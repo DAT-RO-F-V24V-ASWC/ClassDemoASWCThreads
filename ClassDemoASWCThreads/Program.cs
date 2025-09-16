@@ -7,8 +7,8 @@ using ClassDemoASWCThreads;
 ThreadWorker worker = new ThreadWorker();
 
 
-worker.StartDelegate();
+//worker.StartDelegate();
 
-//worker.ExampleThread();
+worker.ExampleThread();
 
 //worker.StartTaskTest();

@@ -64,13 +64,25 @@ namespace ClassDemoASWCThreads
             Go();
         }
 
+
+        private object gandalf = new object();
+        public Mutex mutex = new Mutex();
+        public Semaphore sem = new Semaphore(1, 1);
+
         private void Go()
         {
-            if (!done)
-            {
-                Console.WriteLine("Done");
-                done = true;
-            }
+            sem.WaitOne();
+            //mutex.WaitOne();
+            //lock (gandalf)
+            //{
+                if (!done)
+                {
+                    Console.WriteLine("Done");
+                    done = true;
+                }
+            //}
+            //mutex.ReleaseMutex();
+            sem.Release();
 
         }
 
